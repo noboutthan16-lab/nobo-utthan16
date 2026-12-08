@@ -50,7 +50,7 @@ function fix(el){
   if(!el.list){
     const f=el.getAttribute('src').split('/').pop(),b=f.split('.')[0],B=b[0].toUpperCase()+b.slice(1);
     el.list=[];
-    [b,B].forEach(n=>['jpg','jpeg','png','webp','JPG','JPEG','PNG','webp.png','webp.jpg','jpg.jpg','jpg.jpeg','jpg.png'].forEach(x=>el.list.push('assets/'+n+'.'+x)));
+    ['assets/',''].forEach(d=>[b,B].forEach(n=>['jpg','jpeg','png','webp','JPG','JPEG','PNG','webp.png','webp.jpg','jpg.jpg','jpg.jpeg','jpg.png'].forEach(x=>el.list.push(d+n+'.'+x))));
   }
   if(el.list.length) el.src=el.list.shift(); else el.remove();
 }
@@ -180,7 +180,7 @@ function csv(t){const r=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){c
  else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);r.push(row);row=[];c=''}else c+=ch}
  if(c||row.length){row.push(c);r.push(row)}
  return r.slice(1).filter(x=>x.some(v=>v.trim()));}
-async function load(url,fb){if(!url)return fb;try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;return csv(await r.text())}catch(e){return fb}}
+async function load(url,fb){if(!url)return fb;try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;return csv(await r.text())}catch(e){console.warn('শিট লোড হয়নি:',url,e);return fb}}
 function imgUrl(u){u=(u||'').trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
  return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':u}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
