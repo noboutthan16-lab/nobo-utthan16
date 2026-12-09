@@ -329,6 +329,32 @@ a.program{display:block;transition:.2s}a.program:hover{transform:translateY(-3px
 .wgal:empty{display:none}
 .wgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;box-shadow:0 10px 26px #104c3c26;display:block}
 .wback{text-align:center;margin:30px 0 0}.wback a{font-weight:600;color:var(--green)}
+
+/* ===== চিকন ও সুন্দর হেডার ===== */
+.nav{padding:8px 0 6px;gap:6px 24px}
+.brand{font-size:2.05rem;gap:12px;line-height:1.1}
+.brand img{width:62px;height:62px;padding:2px;box-shadow:0 0 0 2px #e8b94e}
+.brand .bn small{font-size:.42em;margin-top:1px}
+.brand::before{width:96px;height:96px;left:-16px}
+.org-id{max-width:430px;padding:2px 0 2px 14px;border-left-width:3px;font-size:.84rem;line-height:1.4;border-radius:0 10px 10px 0}
+.org-id p{margin:1px 0}.org-tag{font-size:.84rem;margin:0 0 2px}
+header::after{width:120px;height:90px}
+.menu{width:100%;gap:6px 20px;flex-wrap:wrap;align-items:center;border-top:1px solid #21815d26;padding-top:4px}
+.menu summary,.menu>a:not(.btn){white-space:nowrap;display:block;font-size:.98rem}
+.menu summary::after{content:"▾";display:inline-block;margin-left:5px;font-size:.8em;vertical-align:middle}
+.menu .btn.donate{padding:4px 18px}
+.menu #langBtn,.menu .lang{padding:3px 14px;font-size:.88rem}
+@media(max-width:800px){.brand{font-size:1.65rem}.brand img{width:50px;height:50px}.menu{border-top:0;flex-wrap:nowrap}}
+@media(max-width:560px){.brand{font-size:1.45rem}.brand img{width:44px;height:44px}}
+
+/* মেনু এক লাইনে */
+@media(min-width:801px){
+.menu{flex-wrap:nowrap;gap:clamp(8px,1.1vw,16px);justify-content:flex-start}
+.menu summary,.menu>a:not(.btn){font-size:clamp(.84rem,1.12vw,.96rem)}
+.menu summary::after{margin-left:3px}
+.menu .btn.donate{padding:4px 14px;font-size:.9rem;white-space:nowrap}
+.menu #langBtn,.menu .lang{padding:3px 11px;font-size:.84rem;white-space:nowrap;margin-left:0}
+}
 </style>
 </head>
 <body>
